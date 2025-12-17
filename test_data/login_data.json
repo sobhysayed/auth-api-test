@@ -1,0 +1,77 @@
+[
+    {
+        "case": "TC01_Happy_Path",
+        "email": "sobhy@example.com",
+        "password": "123456789",
+        "expected_status": 200,
+        "assert": {
+            "message_contains": "Login successful",
+            "has_token": true,
+            "has_user": true
+        }
+    },
+    {
+        "case": "TC02_Empty_Email_And_Password",
+        "email": "",
+        "password": "",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC03_Empty_Email",
+        "email": "",
+        "password": "123456789",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC04_Empty_Password",
+        "email": "sobhy@example.com",
+        "password": "",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC05_Invalid_Email_Format",
+        "email": "sobhy",
+        "password": "123456789",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC06_Incorrect_Password",
+        "email": "sobhy@example.com",
+        "password": "wrongpassword",
+        "expected_status": 401,
+        "assert": {
+            "message_contains": "Invalid"
+        }
+    },
+    {
+        "case": "TC07_Not_Existing_Email",
+        "email": "notexist@example.com",
+        "password": "123456789",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC08_Email_With_Leading_And_Trailing_Spaces",
+        "email": "   sobhy@example.com  ",
+        "password": "123456789",
+        "expected_status": 200,
+        "assert": {
+            "has_token": true,
+            "has_user": true
+        }
+    }
+]

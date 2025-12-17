@@ -1,0 +1,92 @@
+[
+    {
+        "case": "TC01_Happy_Path",
+        "name": "sobhy sayed",
+        "email": "sobhy@example.com",
+        "password": "123456789",
+        "password_confirmation": "123456789",
+        "expected_status": 201,
+        "assert": {
+            "has_token": true,
+            "has_user": true
+        }
+    },
+    {
+        "case": "TC02_Empty_Fields",
+        "name": "",
+        "email": "",
+        "password": "",
+        "password_confirmation": "",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC03_Empty_Name",
+        "name": "",
+        "email": "sobhy1@example.com",
+        "password": "123456789",
+        "password_confirmation": "123456789",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC04_Invalid_Email_Format",
+        "name": "sobhy sayed",
+        "email": "sobhy",
+        "password": "123456789",
+        "password_confirmation": "123456789",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC05_Short_Password",
+        "name": "sobhy sayed",
+        "email": "sobhy2@example.com",
+        "password": "123",
+        "password_confirmation": "123",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC06_Password_Mismatch",
+        "name": "sobhy sayed",
+        "email": "sobhy3@example.com",
+        "password": "123456789",
+        "password_confirmation": "1234567891",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC07_Duplicate_Email",
+        "name": "sobhy sayed",
+        "email": "sobhy@example.com",
+        "password": "123456789",
+        "password_confirmation": "123456789",
+        "expected_status": 422,
+        "assert": {
+            "has_errors": true
+        }
+    },
+    {
+        "case": "TC08_Email_With_Spaces",
+        "name": "sobhy sayed",
+        "email": "   sobhy4@example.com  ",
+        "password": "123456789",
+        "password_confirmation": "123456789",
+        "expected_status": 201,
+        "assert": {
+            "has_token": true,
+            "has_user": true
+        }
+    }
+]
